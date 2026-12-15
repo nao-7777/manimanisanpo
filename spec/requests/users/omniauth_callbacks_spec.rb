@@ -3,7 +3,7 @@ require 'rails_helper'
 RSpec.describe "Users::OmniauthCallbacks", type: :request do
   describe "Google OAuth ログイン" do
     let!(:koyoi) do
-      Character.find_or_create_by!(name: "金宵") do |c|
+      Character.find_or_create_by!(name: "金宵 (こよい)") do |c|
         c.rarity = 1 # もしバリデーションで必須なら入れる
         c.description = "テスト用説明"
       end
