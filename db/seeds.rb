@@ -31,8 +31,8 @@ Rails.logger.debug { "✅ ミッションを #{Mission.count} 個登録・更新
 koyoi = Character.find_or_create_by!(name: '金宵 (こよい)')
 
 koyoi.update!(
-  description: '夜の静寂を好む、非常に知恵の回る子狐。...',
-  description_v2: '幾千の夜を越え、本来の威厳ある姿を取り戻した妖狐。...',
+  description: '夜の静寂を好む、非常に知恵の回る子狐。いたずら好きな一面もあるが、日々の散歩に寄り添っては、思いがけない寄り道や小さな発見へと導いてくれる。',
+  description_v2: '幾千の夜を越え、本来の威厳ある姿を取り戻した妖狐。古の記憶と夜の気配を宿しながらも、気ままな散歩を愛する心は子狐の頃と変わらない。',
   image_v1: 'characters/koyoi_v1.png',
   image_v2: 'characters/koyoi_v2.png',
   rarity: 5,

@@ -89,7 +89,8 @@
           </div>
         </div>
       </div>
-      <div class="st-right">
+      <%# 未実装のため親愛度は非表示（実装時に display: none; を外す） %>
+      <div class="st-right" style="display: none;">
         <div class="love-label" style="color: #ffffff !important; font-size: 10px; font-weight: bold; margin-bottom: 3px; text-align: right;">親愛度</div>
         <div class="stars">
           <i class="bi bi-star-fill active"></i><i class="bi bi-star"></i><i class="bi bi-star"></i><i class="bi bi-star"></i><i class="bi bi-star"></i>
@@ -99,14 +100,14 @@
 
     <%# --- 説明文パネル --- %>
     <div class="description-panel">
-      <div class="card-scroll-wrapper" id="descWrapper_<%= @character.id %>" style="height: auto; min-height: 90px;">
-        <div class="card-item" style="padding: 15px 24px 5px; align-items: flex-start; min-width: 100%; height: auto;">
+      <div class="card-scroll-wrapper" id="descWrapper_<%= @character.id %>">
+        <div class="card-item" style="padding: 15px 24px 5px; align-items: flex-start; min-width: 100%;">
           <div class="description-section" style="width: 100%;">
             <h3 style="font-size: 12px; color: #2D7A5E; margin-bottom: 3px; font-weight: 800;">[ 形態 I ]</h3>
             <p class="intro-text"><%= @character.description %></p>
           </div>
         </div>
-        <div class="card-item" style="padding: 15px 24px 5px; align-items: flex-start; min-width: 100%; height: auto;">
+        <div class="card-item" style="padding: 15px 24px 5px; align-items: flex-start; min-width: 100%;">
           <div class="description-section" style="width: 100%;">
             <h3 style="font-size: 12px; color: #2D7A5E; margin-bottom: 3px; font-weight: 800;">[ 形態 II ]</h3>
             <% if current_lv >= 10 %>
@@ -167,11 +168,40 @@ body, main { background: transparent !important; }
   background: rgba(235, 230, 215, 0.7); 
   border-radius: 22px; 
   flex-shrink: 0; 
+  height: 135px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
-.intro-text { font-size: 0.92rem; line-height: 1.6; color: #444; margin: 0; text-align: left; }
+.description-panel .card-scroll-wrapper {
+  flex: 1;
+  min-height: 0;
+  overflow-y: hidden !important;
+  touch-action: pan-x pan-y;
+}
+.description-panel .card-item {
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden !important;
+}
+.description-section {
+  height: 100%;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
+}
+.intro-text { 
+  font-size: 0.92rem; 
+  line-height: 1.6; 
+  color: #444; 
+  margin: 0; 
+  text-align: left; 
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+}
 
 .dots { margin-top: 5px; display: flex; gap: 10px; flex-shrink: 0; }
 .dot { width: 9px; height: 9px; background: rgba(101, 199, 164, 0.2); border-radius: 50%; transition: all 0.3s; }
