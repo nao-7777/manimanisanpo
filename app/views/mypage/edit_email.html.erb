@@ -6,7 +6,6 @@
       <h2 class="text-xl font-black text-gray-800 mb-6 text-center">メールアドレス変更</h2>
       
       <%= form_with model: @user, url: update_mypage_email_path,method: :patch,
-          data: { turbo_frame: "user_profile" },
           class: "space-y-6" do |f| %>
         
         <% if @user.errors.any? %>

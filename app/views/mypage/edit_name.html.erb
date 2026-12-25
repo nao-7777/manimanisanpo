@@ -7,7 +7,7 @@
     <div class="relative bg-white w-full max-w-xs rounded-[2rem] p-8 border-2 border-gray-400 shadow-2xl animate-in fade-in zoom-in duration-200">
       <h2 class="text-xl font-black text-gray-800 mb-6 text-center">名前変更</h2>
       
-      <%= form_with model: @user, url: update_mypage_name_path, method: :patch, data: { turbo: false }, class: "space-y-6" do |f| %>
+      <%= form_with model: @user, url: update_mypage_name_path, method: :patch, class: "space-y-6" do |f| %>
         <div class="bg-[#F0F0F0] rounded-xl border-2 border-gray-300 p-2">
           <%= f.text_field :name, 
               value: "", 
