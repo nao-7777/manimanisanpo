@@ -9,7 +9,7 @@
     <%# 2. status-bar を default に。これでブラウザと同じ「上に時計等がある」普通の見た目になります %>
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="theme-color" content="#F5F5F0">
-
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 

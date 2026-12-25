@@ -8,7 +8,7 @@
       <%= form_with model: @user, url: update_mypage_email_path,method: :patch,
           class: "space-y-6" do |f| %>
         
-        <% if @user.errors.any? %>
+        <% if @user&.errors&.any? %>
           <div class="text-red-500 text-xs font-bold bg-red-50 p-2 rounded-lg">
             <% @user.errors.full_messages.each do |message| %>
               <p><%= message %></p>
